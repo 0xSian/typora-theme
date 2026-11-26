@@ -1,0 +1,1054 @@
+/* ==========================================================================
+   Antigravity Light — Typora Theme
+   Clean, modern light Markdown theme replicating Antigravity's typography,
+   tables, code blocks, GitHub Alerts, and crisp neutral Mermaid diagrams.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-color: #ffffff;
+  --text-color: #1f2328;
+  --heading-color: #111827;
+  --muted-text-color: #59636e;
+  --subtle-text-color: #6e7781;
+
+  /* Surfaces & Borders */
+  --surface-subtle: #f8f9fb;
+  --surface-code-inline: #f3f4f6;
+  --surface-code-block: #f8f9fb;
+  --border-color: #e5e7eb;
+  --border-subtle: #eceef2;
+  --border-strong: #d4d8df;
+
+  /* Accents */
+  --link-color: #1a73e8;
+  --link-hover-color: #1557b0;
+  --primary-color: #1a73e8;
+  --primary-btn-border-color: #1a73e8;
+  --primary-btn-text-color: #ffffff;
+
+  /* Typora UI Chrome */
+  --side-bar-bg-color: #f8f9fb;
+  --control-text-color: #59636e;
+  --control-text-hover-color: #1f2328;
+  --active-file-bg-color: #eef2f7;
+  --active-file-text-color: #111827;
+  --active-file-border-color: #1a73e8;
+  --item-hover-bg-color: rgba(15, 23, 42, 0.045);
+  --item-hover-text-color: #111827;
+  --window-border: 1px solid #eceef2;
+  --select-text-bg-color: rgba(26, 115, 232, 0.16);
+  --select-text-font-color: inherit;
+  --search-select-bg-color: #fde68a;
+  --search-select-text-color: #111827;
+  --md-char-color: #9ca3af;
+  --meta-content-color: #6b7280;
+  --rawblock-edit-panel-bd: #f8f9fb;
+  --table-border-color: #e5e7eb;
+  --focus-ring-color: rgba(26, 115, 232, 0.4);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Mermaid Variables (intentionally omit --mermaid-theme so Typora passes
+     these themeVariables into Mermaid's "base" theme engine) */
+  --mermaid-background: #ffffff;
+  --mermaid-font-family: -apple-system, BlinkMacSystemFont, "Inter",
+    "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --mermaid-flowchart-curve: step;
+  --node-fill: #f9fafc;
+  --node-border: #d8dce2;
+  --node-text-color: #1f2328;
+  --cluster-fill: #fcfcfd;
+  --cluster-border: #e2e5ea;
+}
+
+/* ==========================================================================
+   Base Document & Layout
+   ========================================================================== */
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+#write {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 40px 100px;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+@media only screen and (min-width: 1440px) {
+  #write {
+    max-width: 960px;
+  }
+}
+
+@media only screen and (min-width: 1800px) {
+  #write {
+    max-width: 1080px;
+  }
+}
+
+#write > *:first-child {
+  margin-top: 0;
+}
+
+::selection {
+  background: var(--select-text-bg-color);
+}
+
+/* ==========================================================================
+   Headings — Clean, semibold, no heavy GitHub underlines
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  position: relative;
+  color: var(--heading-color);
+  font-weight: 600;
+  line-height: 1.38;
+  margin-top: 1.45em;
+  margin-bottom: 0.55em;
+  cursor: text;
+}
+
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin-top: 1.2em;
+  margin-bottom: 0.7em;
+}
+
+h2 {
+  font-size: 1.38rem;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.5em;
+}
+
+h4 {
+  font-size: 1.03rem;
+  margin-top: 1.2em;
+  margin-bottom: 0.45em;
+}
+
+h5 {
+  font-size: 0.96rem;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+}
+
+h6 {
+  font-size: 0.92rem;
+  color: var(--muted-text-color);
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+  font-size: 0.88em;
+  font-weight: 500;
+}
+
+#write > h3.md-focus:before,
+#write > h4.md-focus:before,
+#write > h5.md-focus:before,
+#write > h6.md-focus:before {
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  font-size: 0.7rem;
+}
+
+/* ==========================================================================
+   Paragraphs, Inline Text, Links & Dividers
+   ========================================================================== */
+
+p {
+  margin: 0.65em 0;
+  line-height: 1.72;
+}
+
+strong,
+b {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+em,
+i {
+  color: inherit;
+}
+
+del,
+s {
+  color: var(--subtle-text-color);
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+mark {
+  background-color: #fef3c7;
+  color: var(--heading-color);
+  padding: 0.08em 0.25em;
+  border-radius: 3px;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--text-color);
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.1em 0.42em;
+  box-shadow: none;
+}
+
+hr {
+  height: 1px;
+  margin: 1.6em 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   Lists & Task Lists
+   ========================================================================== */
+
+ul,
+ol {
+  margin: 0.55em 0 0.85em;
+  padding-left: 1.65em;
+}
+
+li {
+  margin: 0.32em 0;
+  line-height: 1.7;
+}
+
+li > p {
+  margin: 0.25em 0;
+}
+
+li > ul,
+li > ol {
+  margin: 0.25em 0 0.3em;
+}
+
+ul {
+  list-style-type: disc;
+}
+
+ul ul {
+  list-style-type: disc;
+}
+
+ul ul ul {
+  list-style-type: circle;
+}
+
+li::marker {
+  color: #4b5563;
+  font-size: 0.92em;
+}
+
+.md-task-list-item > input {
+  margin-left: -1.45em;
+  margin-top: 0.34em;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Inline Code
+   ========================================================================== */
+
+code,
+tt {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: #1f2937;
+  background-color: var(--surface-code-inline);
+  border: 1px solid rgba(15, 23, 42, 0.055);
+  border-radius: 4px;
+  padding: 0.12em 0.38em;
+  margin: 0 0.12em;
+  vertical-align: baseline;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Code Blocks (Fences) & Modern Light Syntax Highlighting
+   ========================================================================== */
+
+.md-fences {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: var(--surface-code-block);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin: 1em 0 1.2em;
+  color: #1f2328;
+  box-shadow: none;
+}
+
+/* Keep diagram & math preview blocks clean without code-block border/bg */
+.md-fences.md-fences-advanced:not(.md-focus) {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 1.1em 0;
+}
+
+.md-fences.md-fences-advanced.md-focus {
+  background-color: var(--surface-code-block);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.md-fences .CodeMirror {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background: transparent;
+}
+
+.md-fences .CodeMirror-lines {
+  padding: 0;
+}
+
+.md-fences .CodeMirror-gutters {
+  background: transparent;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 8px;
+  margin-right: 10px;
+}
+
+.md-fences .CodeMirror-linenumber {
+  color: #9ca3af;
+  font-size: 0.82rem;
+}
+
+.md-fences .code-tooltip {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  color: var(--muted-text-color);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  padding: 2px 6px;
+}
+
+.md-fences .code-tooltip .ty-input {
+  color: var(--text-color);
+}
+
+/* Modern IDE Light Syntax Palette (clean GitHub/Google Light feel) */
+.cm-s-inner .cm-keyword {
+  color: #cf222e;
+}
+.cm-s-inner .cm-operator {
+  color: #0550ae;
+}
+.cm-s-inner .cm-variable {
+  color: #1f2328;
+}
+.cm-s-inner .cm-variable-2 {
+  color: #0550ae;
+}
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type {
+  color: #953800;
+}
+.cm-s-inner .cm-builtin {
+  color: #8250df;
+}
+.cm-s-inner .cm-atom {
+  color: #0550ae;
+}
+.cm-s-inner .cm-number {
+  color: #0550ae;
+}
+.cm-s-inner .cm-def {
+  color: #6639ba;
+}
+.cm-s-inner .cm-string {
+  color: #0a3069;
+}
+.cm-s-inner .cm-string-2 {
+  color: #116329;
+}
+.cm-s-inner .cm-comment {
+  color: #6e7781;
+  font-style: italic;
+}
+.cm-s-inner .cm-tag {
+  color: #116329;
+}
+.cm-s-inner .cm-attribute {
+  color: #0550ae;
+}
+.cm-s-inner .cm-property {
+  color: #0550ae;
+}
+.cm-s-inner .cm-qualifier {
+  color: #6639ba;
+}
+.cm-s-inner .cm-meta {
+  color: #6e7781;
+}
+.cm-s-inner .cm-bracket {
+  color: #57606a;
+}
+.cm-s-inner .cm-header {
+  color: #0550ae;
+  font-weight: 600;
+}
+.cm-s-inner .cm-link {
+  color: #1a73e8;
+}
+.cm-s-inner .cm-quote {
+  color: #116329;
+}
+.cm-s-inner .cm-error {
+  color: #cf222e;
+}
+.cm-s-inner .CodeMirror-activeline-background {
+  background: rgba(15, 23, 42, 0.03);
+}
+.cm-s-inner .CodeMirror-selected,
+.cm-s-inner .CodeMirror-selectedtext {
+  background: rgba(26, 115, 232, 0.16) !important;
+}
+
+/* YAML Front Matter */
+#write pre.md-meta-block {
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--muted-text-color);
+  margin-top: 0 !important;
+  margin-bottom: 1.4em;
+}
+
+/* ==========================================================================
+   Tables — Crisp rounded card table with subtle header & clean dividers
+   ========================================================================== */
+
+figure {
+  margin: 1.1em 0 1.25em;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.1em 0 1.25em;
+  font-size: 0.935rem;
+  line-height: 1.55;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+table thead {
+  background-color: #f8f9fb;
+}
+
+table th {
+  font-weight: 600;
+  color: var(--heading-color);
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid #e2e5ea;
+  border-right: 1px solid var(--border-subtle);
+  background-color: #f8f9fb;
+}
+
+table td {
+  padding: 9px 14px;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+  vertical-align: top;
+}
+
+table th:last-child,
+table td:last-child {
+  border-right: none;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table tbody tr:hover td {
+  background-color: #fafbfc;
+}
+
+table code {
+  font-size: 0.85em;
+}
+
+/* ==========================================================================
+   Blockquotes & GitHub-Style Alerts ([!NOTE], [!TIP], [!IMPORTANT], etc.)
+   ========================================================================== */
+
+blockquote {
+  margin: 0.9em 0 1.1em;
+  padding: 0.35em 1em;
+  color: var(--muted-text-color);
+  border-left: 3px solid #d1d5db;
+  background-color: transparent;
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote blockquote {
+  margin-top: 0.5em;
+  padding-right: 0;
+}
+
+/* GitHub Style Alerts (enable in Typora Preferences -> Markdown -> GitHub Style Alerts) */
+.md-alert {
+  margin: 1em 0 1.15em;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-left-width: 3.5px;
+  color: var(--text-color);
+}
+
+.md-alert > p:last-child {
+  margin-bottom: 0;
+}
+
+.md-alert-text {
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.35em !important;
+  letter-spacing: 0.01em;
+}
+
+.md-alert-text svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  top: 0;
+}
+
+.md-alert.md-alert-note {
+  background-color: #f0f7ff;
+  border-color: #dbeafe;
+  border-left-color: #2563eb;
+}
+.md-alert-text-note {
+  color: #1d4ed8;
+}
+
+.md-alert.md-alert-tip {
+  background-color: #f0fdf4;
+  border-color: #dcfce7;
+  border-left-color: #16a34a;
+}
+.md-alert-text-tip {
+  color: #15803d;
+}
+
+.md-alert.md-alert-important {
+  background-color: #f5f3ff;
+  border-color: #ede9fe;
+  border-left-color: #7c3aed;
+}
+.md-alert-text-important {
+  color: #6d28d9;
+}
+
+.md-alert.md-alert-warning {
+  background-color: #fffbeb;
+  border-color: #fef3c7;
+  border-left-color: #d97706;
+}
+.md-alert-text-warning {
+  color: #b45309;
+}
+
+.md-alert.md-alert-caution {
+  background-color: #fef2f2;
+  border-color: #fee2e2;
+  border-left-color: #dc2626;
+}
+.md-alert-text-caution {
+  color: #b91c1c;
+}
+
+/* ==========================================================================
+   Mermaid Diagrams — Exact Antigravity Light Aesthetic
+   Cool neutral off-white nodes (#f9fafc), crisp 1px borders (#d8dce2),
+   orthogonal gray connectors (#9ca3af), and white-boxed edge labels.
+   Uses higher selector specificity instead of !important on fills so explicit
+   per-node Mermaid `style` overrides still work.
+   ========================================================================== */
+
+#write .md-diagram-panel {
+  margin: 0.6em auto;
+  padding: 12px 8px;
+  background-color: #ffffff;
+  border: none;
+  text-align: center;
+}
+
+#write .md-diagram-panel-preview {
+  padding-top: 4px;
+}
+
+#write .md-diagram-panel svg[id],
+#write .md-diagram-panel svg.mermaid-svg {
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans) !important;
+  background-color: #ffffff;
+}
+
+/* Flowchart & State Nodes */
+#write .md-diagram-panel svg[id] .node rect,
+#write .md-diagram-panel svg[id] .node circle,
+#write .md-diagram-panel svg[id] .node ellipse,
+#write .md-diagram-panel svg[id] .node polygon,
+#write .md-diagram-panel svg[id] .node path,
+#write .md-diagram-panel svg.mermaid-svg .node rect,
+#write .md-diagram-panel svg.mermaid-svg .node circle,
+#write .md-diagram-panel svg.mermaid-svg .node ellipse,
+#write .md-diagram-panel svg.mermaid-svg .node polygon,
+#write .md-diagram-panel svg.mermaid-svg .node path {
+  fill: #f9fafc;
+  stroke: #d8dce2;
+  stroke-width: 1px;
+}
+
+#write .md-diagram-panel svg[id] .node rect,
+#write .md-diagram-panel svg.mermaid-svg .node rect {
+  rx: 4px;
+  ry: 4px;
+}
+
+/* Node Text & HTML Labels */
+#write .md-diagram-panel svg[id] .node .label,
+#write .md-diagram-panel svg[id] .nodeLabel,
+#write .md-diagram-panel svg[id] .node text,
+#write .md-diagram-panel svg.mermaid-svg .node .label,
+#write .md-diagram-panel svg.mermaid-svg .nodeLabel,
+#write .md-diagram-panel svg.mermaid-svg .node text {
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  line-height: 1.48 !important;
+  color: #1f2328;
+  fill: #1f2328;
+  font-weight: 400;
+}
+
+#write .md-diagram-panel svg[id] .nodeLabel p,
+#write .md-diagram-panel svg.mermaid-svg .nodeLabel p {
+  margin: 0;
+  line-height: 1.48;
+  color: #1f2328;
+}
+
+/* Edges, Connectors & Arrowheads */
+#write .md-diagram-panel svg[id] .edgePath .path,
+#write .md-diagram-panel svg[id] .flowchart-link,
+#write .md-diagram-panel svg[id] .transition,
+#write .md-diagram-panel svg[id] .relation,
+#write .md-diagram-panel svg.mermaid-svg .edgePath .path,
+#write .md-diagram-panel svg.mermaid-svg .flowchart-link,
+#write .md-diagram-panel svg.mermaid-svg .transition,
+#write .md-diagram-panel svg.mermaid-svg .relation {
+  stroke: #9ca3af !important;
+  stroke-width: 1.25px !important;
+  fill: none;
+}
+
+#write .md-diagram-panel svg[id] .arrowheadPath,
+#write .md-diagram-panel svg[id] .marker,
+#write .md-diagram-panel svg[id] marker path,
+#write .md-diagram-panel svg.mermaid-svg .arrowheadPath,
+#write .md-diagram-panel svg.mermaid-svg .marker,
+#write .md-diagram-panel svg.mermaid-svg marker path {
+  fill: #8c939d !important;
+  stroke: #8c939d !important;
+}
+
+/* Edge Labels (e.g. "成功" / "失败" boxed badges on arrows) */
+#write .md-diagram-panel svg[id] .edgeLabel,
+#write .md-diagram-panel svg.mermaid-svg .edgeLabel {
+  font-family: var(--font-sans) !important;
+  font-size: 11.5px !important;
+  color: #4b5563 !important;
+  background-color: #ffffff !important;
+}
+
+#write .md-diagram-panel svg[id] .edgeLabel rect,
+#write .md-diagram-panel svg.mermaid-svg .edgeLabel rect {
+  fill: #ffffff !important;
+  opacity: 1 !important;
+  stroke: #e2e5ea !important;
+  stroke-width: 1px !important;
+  rx: 3px;
+  ry: 3px;
+}
+
+#write .md-diagram-panel svg[id] .edgeLabel .labelBkg,
+#write .md-diagram-panel svg.mermaid-svg .edgeLabel .labelBkg {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e5ea;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+#write .md-diagram-panel svg[id] span.edgeLabel,
+#write .md-diagram-panel svg.mermaid-svg span.edgeLabel {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e5ea;
+  border-radius: 3px;
+  padding: 2px 7px;
+  display: inline-block;
+  line-height: 1.35;
+  color: #4b5563 !important;
+}
+
+/* Avoid double border when Mermaid nests span.edgeLabel inside .labelBkg */
+#write .md-diagram-panel svg[id] .labelBkg span.edgeLabel,
+#write .md-diagram-panel svg.mermaid-svg .labelBkg span.edgeLabel {
+  border: none;
+  padding: 0;
+}
+
+/* Subgraphs / Clusters */
+#write .md-diagram-panel svg[id] .cluster rect,
+#write .md-diagram-panel svg.mermaid-svg .cluster rect {
+  fill: #fcfcfd !important;
+  stroke: #e2e5ea !important;
+  stroke-width: 1px !important;
+  rx: 6px;
+  ry: 6px;
+}
+
+#write .md-diagram-panel svg[id] .cluster-label .nodeLabel,
+#write .md-diagram-panel svg[id] .cluster text,
+#write .md-diagram-panel svg.mermaid-svg .cluster-label .nodeLabel,
+#write .md-diagram-panel svg.mermaid-svg .cluster text {
+  color: #4b5563 !important;
+  fill: #4b5563 !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+}
+
+/* Sequence Diagrams */
+#write .md-diagram-panel svg[id] .actor,
+#write .md-diagram-panel svg.mermaid-svg .actor {
+  fill: #f9fafc !important;
+  stroke: #d8dce2 !important;
+  stroke-width: 1px !important;
+  rx: 4px;
+  ry: 4px;
+}
+
+#write .md-diagram-panel svg[id] text.actor > tspan,
+#write .md-diagram-panel svg.mermaid-svg text.actor > tspan {
+  fill: #1f2328 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500;
+}
+
+#write .md-diagram-panel svg[id] .actor-line,
+#write .md-diagram-panel svg.mermaid-svg .actor-line {
+  stroke: #d4d8df !important;
+  stroke-width: 1px !important;
+}
+
+#write .md-diagram-panel svg[id] .messageLine0,
+#write .md-diagram-panel svg[id] .messageLine1,
+#write .md-diagram-panel svg.mermaid-svg .messageLine0,
+#write .md-diagram-panel svg.mermaid-svg .messageLine1 {
+  stroke: #8c939d !important;
+  stroke-width: 1.25px !important;
+}
+
+#write .md-diagram-panel svg[id] .messageText,
+#write .md-diagram-panel svg.mermaid-svg .messageText {
+  fill: #1f2328 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+}
+
+#write .md-diagram-panel svg[id] .note,
+#write .md-diagram-panel svg.mermaid-svg .note {
+  fill: #f8f9fb !important;
+  stroke: #d8dce2 !important;
+  rx: 4px;
+  ry: 4px;
+}
+
+#write .md-diagram-panel svg[id] .noteText,
+#write .md-diagram-panel svg[id] .noteText > tspan,
+#write .md-diagram-panel svg.mermaid-svg .noteText,
+#write .md-diagram-panel svg.mermaid-svg .noteText > tspan {
+  fill: #374151 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+}
+
+#write .md-diagram-panel svg[id] .loopLine,
+#write .md-diagram-panel svg.mermaid-svg .loopLine {
+  stroke: #d8dce2 !important;
+}
+
+#write .md-diagram-panel svg[id] .labelBox,
+#write .md-diagram-panel svg.mermaid-svg .labelBox {
+  fill: #f3f4f6 !important;
+  stroke: #d8dce2 !important;
+}
+
+/* Class & ER Diagrams */
+#write .md-diagram-panel svg[id] .classGroup rect,
+#write .md-diagram-panel svg[id] .entityBox,
+#write .md-diagram-panel svg.mermaid-svg .classGroup rect,
+#write .md-diagram-panel svg.mermaid-svg .entityBox {
+  fill: #f9fafc !important;
+  stroke: #d8dce2 !important;
+  stroke-width: 1px !important;
+}
+
+#write .md-diagram-panel svg[id] .attributeBoxOdd,
+#write .md-diagram-panel svg.mermaid-svg .attributeBoxOdd {
+  fill: #ffffff !important;
+  stroke: #e5e7eb !important;
+}
+
+#write .md-diagram-panel svg[id] .attributeBoxEven,
+#write .md-diagram-panel svg.mermaid-svg .attributeBoxEven {
+  fill: #f9fafc !important;
+  stroke: #e5e7eb !important;
+}
+
+/* ==========================================================================
+   Images, Math, TOC & Footnotes
+   ========================================================================== */
+
+img {
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+.md-image > .md-meta {
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 0.88em;
+  color: var(--muted-text-color);
+}
+
+.md-toc {
+  margin: 1em 0 1.4em;
+  padding: 12px 16px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.md-toc-content {
+  padding-bottom: 0;
+}
+
+.md-mathjax-midline {
+  background: var(--surface-subtle);
+}
+
+.mathjax-block > .code-tooltip {
+  bottom: 0.35rem;
+}
+
+sup.md-footnote {
+  background-color: var(--surface-code-inline);
+  color: var(--link-color);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.78em;
+}
+
+.md-tag {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Typora Sidebar, Outline, Menus & macOS Chrome
+   ========================================================================== */
+
+#typora-sidebar {
+  background-color: var(--side-bar-bg-color);
+  border-right: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.mac-seamless-mode #typora-sidebar {
+  background-color: var(--side-bar-bg-color);
+}
+
+.sidebar-tabs {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.file-tree-node.active > .file-node-background {
+  background-color: var(--active-file-bg-color);
+  border-left: 3px solid var(--active-file-border-color);
+}
+
+.outline-item {
+  border-radius: 5px;
+}
+
+.outline-item:hover {
+  background-color: var(--item-hover-bg-color);
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state {
+  visibility: visible;
+}
+
+#typora-quick-open {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+
+#typora-quick-open-item {
+  background-color: #ffffff;
+  border-color: transparent transparent var(--border-subtle) transparent;
+}
+
+.dropdown-menu {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dropdown-menu .divider {
+  border-color: var(--border-subtle);
+  opacity: 1;
+}
+
+.mac-os #write {
+  caret-color: var(--primary-color);
+}
+
+.on-focus-mode blockquote {
+  border-left-color: rgba(15, 23, 42, 0.12);
+}
+
+header,
+.context-menu,
+.megamenu-content,
+footer {
+  font-family: var(--font-sans);
+}
+
+.ty-preferences .window-content {
+  background-color: var(--surface-subtle);
+}
+
+.ty-preferences .nav-group-item.active {
+  color: #ffffff;
+  background: var(--primary-color);
+}
+
+/* ==========================================================================
+   Print & PDF / HTML Export
+   ========================================================================== */
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+  #write {
+    max-width: 100%;
+    padding: 0;
+  }
+  pre,
+  table,
+  .md-alert,
+  .md-diagram-panel {
+    page-break-inside: avoid;
+  }
+}
