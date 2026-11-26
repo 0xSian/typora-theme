@@ -4,7 +4,7 @@
 
 ## 收录主题
 
-### 1. Antigravity Light (`antigravity-light/`)
+### Antigravity Light (`antigravity-light/`)
 
 复刻 Google Antigravity 浅色模式 Markdown 渲染效果的 Typora 主题：
 
@@ -17,23 +17,15 @@
 - `antigravity-light/antigravity-light.css` — 主题样式文件
 - `antigravity-light/preview.md` — 效果预览文档
 
-### 2. Claude-Like Theme (`claude-like/`)
-
-收录自 [Muyiiiii/Typora_Claude-Like_Theme](https://github.com/Muyiiiii/Typora_Claude-Like_Theme)（MIT License），提供 Claude 风格的浅色、灰色与深色三套主题：
-
-- `claude-like/claude-like.css`（浅色）
-- `claude-like/claude-like-grey.css`（灰色）
-- `claude-like/claude-like-dark.css`（深色）
-
 ## 安装方式
 
 1. 打开 Typora → **设置（Preferences）→ 外观（Appearance）→ 打开主题文件夹**。
-2. 将需要的 `.css` 文件复制到主题文件夹中：
-   - macOS 快速安装所有主题：
+2. 将 `antigravity-light/antigravity-light.css` 复制到主题文件夹中：
+   - macOS 快速安装：
      ```bash
-     cp antigravity-light/*.css claude-like/*.css "$HOME/Library/Application Support/abnerworks.Typora/themes/"
+     cp antigravity-light/antigravity-light.css "$HOME/Library/Application Support/abnerworks.Typora/themes/"
      ```
-3. 重启 Typora，在顶部菜单 **主题（Themes）** 中切换即可。
+3. 重启 Typora，在顶部菜单 **主题（Themes）** 中选择 **Antigravity Light** 即可。
 
 ### 推荐配置
 
